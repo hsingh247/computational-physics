@@ -1,0 +1,27 @@
+# for homework 2
+
+U = (1/abs(x1 + 1)) + (1/abs(x1 - 2)) + 
+    (1/abs(x2 + 1)) + (1/abs(x2 - 2)) + 
+    (1/abs(x1 - x2))
+
+
+suppose we have 2 functions
+f1(x,y) = 0
+f1(x1,x2) = dU/dx1 = 0
+
+f2(x,y) = 0
+f2(x1,x2) = dU/dx2 = 0
+
+define h = f1^2 + f2^2
+h = (dU/dx1)**2 + (dU/dx2)**2
+
+use GD on h
+xnew = xn - alphan*dh/dx
+ynew = yn - alphan*dh/dy
+
+# total derivative definitions
+dh/dx = 2*f1*(df1/dx) + 2*f2*(df2/dx)
+dh/dx1 = 2*(dU/dx1)*(d^2U/dx1^2) + 2*(dU/dx2)*(d^2U/dx2dx1)
+
+dh/dy = 2*f1*(df1/dy) + 2*f2*(df2/dy)
+dh/dx2 = 2*(dU/dx1)*(d^2U/dx1dx2) + 2*(dU/dx2)*(d^2U/dx2^2)

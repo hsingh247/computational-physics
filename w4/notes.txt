@@ -1,0 +1,47 @@
+Simple Iteration Scheme
+
+Constant acceleration
+F = ma
+
+v - v0 = at ; v = v0 + at
+y - y0 = v0*t + (1/2)a*t^2 ; y = y0 + v0*t + (1/2)a*t^2
+
+update y0 -> y1, v0 -> v1
+In general: 
+yi -> yi+1
+ti -> ti + deltat
+
+update Eq 1 & 2
+yi+1 - yi + vi*deltat + (1/2)a*deltat^2
+vi+1 = vi + a*deltat
+ti+1 = ti + deltat
+Call this "Simple Iteration Scheme"
+
+
+Non-constant acceleration
+F = -ka = ma
+a = -kx/m
+
+Ex. Mass suspended on a string
+
+Torque = I*alpha = | r x F |
+m*l^2*theta = -l*mg*sin(theta)
+theta = -g*sin(theta)/l
+
+Small angle theorem: sin(theta) => theta (theta << 1)
+d^2(theta)/dt^2 = g*theta/l
+
+assume in very small interval, acceleration does not change
+
+Modify Eq 1 & 2
+Iterate assuming deltat is small such that acceleration is constant in the interval
+
+yi+1 = yi + vi*deltat + (1/2)ai*deltat
+vi+1 = vi + ai*deltat
+ti+1 = ti + deltat
+
+Verify Energy Conservation
+E = T + U = [(1/2)mv^2 + -integral(F * dx)]
+SHO: U = (1/2)kx^2
+Real pendulum: U = -integral(-(g/l)*sin(theta)dtheta, 0, x) = k(1 - cos(x))  (where k = g/l)
+
